@@ -1,0 +1,73 @@
+[project]
+name = "automacao_modelos_ml"
+description = "Automation of Machine Learning Models"
+authors = [
+  { name = "Tacio Dewes", email = "taciodewes@gmail.com" }
+]
+version = "0.0.1"
+license = "MIT"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+  "borb",
+  "kaleido",
+  "lightgbm",
+  "pandas",
+  "pillow",
+  "plotly",
+  "requests",
+  "scikit-learn",
+  "xgboost",
+  "xlsxwriter"
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312", "py313"]
+include = '\.pyi?$'
+exclude = '''
+(
+  /(
+      \.git
+    | \.venv
+    | \.vscode
+    | \.mypy_cache
+    | \.pytest_cache
+    | \.ruff_cache
+    | build
+    | dist
+    | data
+  )/
+)
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+known_first_party = ["automacao_modelos_ml"]
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = ["W0718"]
+
+[tool.pylint."BASIC"]
+good-names = [
+  "df",
+  "log",
+  "from",
+  "x",
+  "y",
+  "X",
+  "Y",
+  "X_train",
+  "X_test",
+  "X_train_s",
+  "X_test_s",
+  "X_train_scaled",
+  "X_test_scaled"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v --cov=automl --cov=pylogcfg --cov-report=term-missing --cov-report=html"

@@ -1,0 +1,10 @@
+borb
+kaleido
+lightgbm
+pandas
+pillow
+plotly
+requests
+scikit-learn
+xgboost
+xlsxwriter
